@@ -16,7 +16,7 @@ export class DataService {
       description: "Procedimiento de emergencia para salvar vidas.",
       whatToDo: [
         "Verifica la conciencia y la respiración.",
-        "Pide ayuda y llama al 112.",
+        "Pide ayuda y Llama al 113.",
         "Inicia compresiones torácicas firmes y rápidas.",
         "Proporciona respiraciones de rescate si estás entrenado."
       ],
