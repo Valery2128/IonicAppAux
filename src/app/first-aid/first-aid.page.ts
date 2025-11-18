@@ -1,58 +1,57 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonCard, IonCardHeader, IonCardTitle, IonCardContent } from '@ionic/angular/standalone';
+import { FormsModule } from '@angular/forms';
 
-interface FirstAidGuide {
-  title: string;
-  description: string;
-  whatToDo: string[];
-  whatNotToDo: string[];
-  whenToCall: string;
-  videoLink: string;
-}
+import {
+  IonHeader, IonToolbar, IonTitle, IonContent,
+  IonSearchbar, IonCard, IonCardHeader, IonCardTitle, IonCardContent
+} from '@ionic/angular/standalone';
+
+import { FilterPipe } from '../pipes/filter.pipe';
 
 @Component({
   selector: 'app-first-aid',
-  templateUrl: './first-aid.page.html',
-  styleUrls: ['./first-aid.page.scss'],
   standalone: true,
   imports: [
     CommonModule,
-    IonContent,
+    FormsModule,
+
+    // Ionic components used in HTML
     IonHeader,
-    IonTitle,
     IonToolbar,
+    IonTitle,
+    IonContent,
+    IonSearchbar,
     IonCard,
     IonCardHeader,
     IonCardTitle,
-    IonCardContent
-  ]
+    IonCardContent,
+
+    // pipes
+    FilterPipe
+  ],
+  templateUrl: './first-aid.page.html',
+  styleUrls: ['./first-aid.page.scss']
 })
-export class FirstAidPage implements OnInit {
+export class FirstAidPage {
+  searchText = '';
 
-  firstAidGuides: FirstAidGuide[] = [];
-
-  constructor() {}
-
-  ngOnInit() {
-    this.firstAidGuides = [
-      {
-        title: 'Quemaduras',
-        description: 'Cómo actuar ante una quemadura leve o grave.',
-        whatToDo: ['Enfriar con agua', 'Cubrir con gasa estéril'],
-        whatNotToDo: ['No aplicar hielo', 'No reventar ampollas'],
-        whenToCall: 'Cuando la quemadura cubre zonas amplias o hay signos de shock.',
-        videoLink: 'https://www.youtube.com/embed/xyz123'
-      },
-      {
-        title: 'Desmayos',
-        description: 'Primeros auxilios ante un desmayo.',
-        whatToDo: ['Acostar a la persona', 'Elevar piernas'],
-        whatNotToDo: ['No darle líquidos inmediatamente'],
-        whenToCall: 'Si no recupera la conciencia en 1 minuto.',
-        videoLink: 'https://www.youtube.com/embed/abc987'
-      }
-    ];
-  }
-
+  items = [
+    {
+      title: 'Quemaduras',
+      description: 'Qué hacer en caso de una quemadura leve o moderada.',
+      whatToDo: [
+        'Enfriar con agua 10-20 minutos.',
+        'Retirar objetos cercanos.',
+        'Cubrir con gasa estéril.'
+      ],
+      whatNotToDo: [
+        'NO aplicar hielo directamente.',
+        'NO reventar ampollas.',
+        'NO usar crema dental.'
+      ],
+      whenToCall: 'Si cubre >10% del cuerpo o hay shock.',
+      videoLink: 'https://www.youtube.com/embed/VIDEOID'
+    }
+  ];
 }

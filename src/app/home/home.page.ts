@@ -1,28 +1,33 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonIcon, IonSearchbar, IonMenuButton, IonButtons } from '@ionic/angular/standalone';
+import { RouterModule } from '@angular/router';
+
+import {
+  IonContent, IonHeader, IonToolbar, IonTitle,
+  IonButtons, IonMenuButton, IonButton, IonIcon,
+  IonSearchbar, IonCard, IonCardHeader, IonCardContent,
+  IonCardTitle
+} from '@ionic/angular/standalone';
 
 @Component({
   selector: 'app-home',
+  standalone: true,
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss'],
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,
-    IonContent,
-    IonHeader,
-    IonTitle,
-    IonToolbar,
-    IonButton,
-    IonIcon,
-    IonSearchbar,
-    IonMenuButton,
-    IonButtons
+    RouterModule,     
+
+    IonContent, IonHeader, IonToolbar, IonTitle,
+    IonButtons, IonMenuButton, IonButton, IonIcon,
+    IonSearchbar, IonCard, IonCardHeader, IonCardContent,
+    IonCardTitle
   ]
 })
 export class HomePage {
+
   searchText = '';
 
   callEmergency() {
@@ -30,7 +35,6 @@ export class HomePage {
   }
 
   onSearch() {
-    // búsqueda general: redirige a la página que quieras o guarda el texto
-    console.log('buscar:', this.searchText);
+    console.log('Buscando:', this.searchText);
   }
 }

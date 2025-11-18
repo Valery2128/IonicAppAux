@@ -1,19 +1,81 @@
 <ion-header>
-  <ion-toolbar>
+  <ion-toolbar color="primary">
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>Plataforma de Auxilio y Prevención</ion-title>
+    <ion-title>Auxilio & Prevención</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <h2>Toda la Información Importante</h2>
-  <p>Accede rápidamente a guías de primeros auxilios y protocolos de prevención de desastres.</p>
 
-  <ion-button expand="block" color="danger" (click)="callEmergency()">
-    <ion-icon name="call"></ion-icon> LLAMAR A EMERGENCIAS (123)
+  <!-- Hero principal -->
+  <div class="hero">
+    <h2>Guías de Emergencias</h2>
+    <p>Accede rápidamente a primeros auxilios, desastres, brigadas, manuales y más.</p>
+  </div>
+
+  <!-- Botón de emergencia -->
+  <ion-button expand="block" color="danger" size="large" (click)="callEmergency()">
+    <ion-icon name="call-outline"></ion-icon>
+    &nbsp; LLAMAR A EMERGENCIAS (123)
   </ion-button>
 
-  <ion-searchbar [(ngModel)]="searchText" (ionInput)="onSearch()" placeholder="Buscar procedimientos o desastres..."></ion-searchbar>
+  <!-- Buscador -->
+  <ion-searchbar
+    [(ngModel)]="searchText"
+    (ionInput)="onSearch()"
+    placeholder="Buscar procedimientos o desastres...">
+  </ion-searchbar>
+
+  <!-- Tarjetas de navegación -->
+  <div class="cards">
+
+   <ion-card button routerLink="/first-aid" routerDirection="forward">
+  <ion-card-header>
+    <ion-card-title>Primeros Auxilios</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    Guías rápidas para actuar ante heridas, quemaduras, RCP y emergencias médicas.
+  </ion-card-content>
+</ion-card>
+
+<ion-card button routerLink="/disasters" routerDirection="forward">
+  <ion-card-header>
+    <ion-card-title>Desastres Naturales</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    Qué hacer ante incendios, terremotos, inundaciones y más.
+  </ion-card-content>
+</ion-card>
+
+<ion-card button routerLink="/brigade" routerDirection="forward">
+  <ion-card-header>
+    <ion-card-title>Brigada</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    Formación y roles esenciales para brigadistas.
+  </ion-card-content>
+</ion-card>
+
+<ion-card button routerLink="/manuals" routerDirection="forward">
+  <ion-card-header>
+    <ion-card-title>Manuales</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    Documentos completos de protocolos y prevención.
+  </ion-card-content>
+</ion-card>
+
+<ion-card button routerLink="/map" routerDirection="forward">
+  <ion-card-header>
+    <ion-card-title>Mapa de Riesgos</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    Ubicación de zonas seguras, puntos de evacuación y riesgos cercanos.
+  </ion-card-content>
+</ion-card>
+
+  </div>
+
 </ion-content>
