@@ -1,20 +1,57 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+
+import {
+  IonHeader, IonToolbar, IonTitle, IonContent,
+  IonSearchbar, IonCard, IonCardHeader, IonCardTitle, IonCardContent
+} from '@ionic/angular/standalone';
+
+import { FilterPipe } from '../pipes/filter.pipe';
 
 @Component({
   selector: 'app-first-aid',
-  templateUrl: './first-aid.page.html',
-  styleUrls: ['./first-aid.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [
+    CommonModule,
+    FormsModule,
+
+    // Ionic components used in HTML
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonSearchbar,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardContent,
+
+    // pipes
+    FilterPipe
+  ],
+  templateUrl: './first-aid.page.html',
+  styleUrls: ['./first-aid.page.scss']
 })
-export class FirstAidPage implements OnInit {
+export class FirstAidPage {
+  searchText = '';
 
-  constructor() { }
-
-  ngOnInit() {
-  }
-
+  items = [
+    {
+      title: 'Quemaduras',
+      description: 'Qué hacer en caso de una quemadura leve o moderada.',
+      whatToDo: [
+        'Enfriar con agua 10-20 minutos.',
+        'Retirar objetos cercanos.',
+        'Cubrir con gasa estéril.'
+      ],
+      whatNotToDo: [
+        'NO aplicar hielo directamente.',
+        'NO reventar ampollas.',
+        'NO usar crema dental.'
+      ],
+      whenToCall: 'Si cubre >10% del cuerpo o hay shock.',
+      videoLink: 'https://www.youtube.com/embed/VIDEOID'
+    }
+  ];
 }

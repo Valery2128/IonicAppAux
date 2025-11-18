@@ -1,36 +1,40 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonIcon, IonSearchbar } from '@ionic/angular/standalone';
+import {
+  IonContent, IonHeader, IonToolbar, IonTitle,
+  IonButtons, IonMenuButton, IonButton, IonIcon,
+  IonSearchbar, IonCard, IonCardHeader, IonCardContent,
+  IonCardTitle
+} from '@ionic/angular/standalone';
 
 @Component({
   selector: 'app-home',
+  standalone: true,
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss'],
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,
-    IonContent,
-    IonHeader,
-    IonTitle,
-    IonToolbar,
-    IonButton,       
-    IonIcon,         
-    IonSearchbar     
+    RouterModule,     
+
+    IonContent, IonHeader, IonToolbar, IonTitle,
+    IonButtons, IonMenuButton, IonButton, IonIcon,
+    IonSearchbar, IonCard, IonCardHeader, IonCardContent,
+    IonCardTitle
   ]
 })
-export class HomePage implements OnInit {
+export class HomePage {
 
-  constructor() { }
-
-  ngOnInit() { }
+  searchText = '';
 
   callEmergency() {
     window.open('tel:123', '_system');
   }
 
+  onSearch() {
+    console.log('Buscando:', this.searchText);
+  }
 }
-
-
