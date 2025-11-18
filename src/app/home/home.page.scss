@@ -1,7 +1,13 @@
-h2 {
-  color: #0070f3;
+.hero-section {
+  padding: 20px;
+  text-align: center;
 }
 
-ion-button {
-  margin-top: 20px;
+.hero-section h2 {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.hero-section p {
+  color: #444;
 }

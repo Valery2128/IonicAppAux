@@ -9,4 +9,12 @@ export const routes: Routes = [
   // { path: 'contact', loadComponent: () => import('./contact/contact.page').then(m => m.ContactPage) },
   { path: 'trainer', loadComponent: () => import('./trainer/trainer.page').then(m => m.TrainerPage) },
   { path: 'manuals', loadComponent: () => import('./manuals/manuals.page').then(m => m.ManualsPage) },
+  {
+    path: 'manuals',
+    loadComponent: () => import('./manuals/manuals.page').then( m => m.ManualsPage)
+  },
+  {
+    path: 'map',
+    loadComponent: () => import('./map/map.page').then( m => m.MapPage)
+  },
 ];

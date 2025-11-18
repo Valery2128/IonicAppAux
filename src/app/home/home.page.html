@@ -1,16 +1,19 @@
 <ion-header>
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
     <ion-title>Plataforma de Auxilio y Prevención</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
   <h2>Toda la Información Importante</h2>
-  <p>Accede rápidamente a guías de primeros auxilios y protocolos de prevención de desastres para estar preparado ante cualquier situación.</p>
+  <p>Accede rápidamente a guías de primeros auxilios y protocolos de prevención de desastres.</p>
 
   <ion-button expand="block" color="danger" (click)="callEmergency()">
     <ion-icon name="call"></ion-icon> LLAMAR A EMERGENCIAS (123)
   </ion-button>
 
-  <ion-searchbar placeholder="Buscar procedimientos o desastres..."></ion-searchbar>
+  <ion-searchbar [(ngModel)]="searchText" (ionInput)="onSearch()" placeholder="Buscar procedimientos o desastres..."></ion-searchbar>
 </ion-content>

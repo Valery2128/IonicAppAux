@@ -1,8 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonIcon, IonSearchbar } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonIcon, IonSearchbar, IonMenuButton, IonButtons } from '@ionic/angular/standalone';
 
 @Component({
   selector: 'app-home',
@@ -16,21 +15,22 @@ import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonIcon, IonSea
     IonHeader,
     IonTitle,
     IonToolbar,
-    IonButton,       
-    IonIcon,         
-    IonSearchbar     
+    IonButton,
+    IonIcon,
+    IonSearchbar,
+    IonMenuButton,
+    IonButtons
   ]
 })
-export class HomePage implements OnInit {
-
-  constructor() { }
-
-  ngOnInit() { }
+export class HomePage {
+  searchText = '';
 
   callEmergency() {
     window.open('tel:123', '_system');
   }
 
+  onSearch() {
+    // búsqueda general: redirige a la página que quieras o guarda el texto
+    console.log('buscar:', this.searchText);
+  }
 }
-
-
